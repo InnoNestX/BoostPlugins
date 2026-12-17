@@ -103,7 +103,7 @@ Or run it from Docker Hub (multi-arch):
 
 ```bash
 docker run --rm -p 1235:1235 --add-host=host.docker.internal:host-gateway \
-  -e LMS_URL=http://host.docker.internal:1234 xuxuclassmate/boostplugins:0.1.1
+  -e LMS_URL=http://host.docker.internal:1234 xuxuclassmate/boostplugins:0.1.2
 ```
 
 Configure with the environment: `BOOST_HOST` (bind address, default `127.0.0.1`; set `0.0.0.0`
