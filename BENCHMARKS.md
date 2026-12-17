@@ -31,12 +31,12 @@ take them on faith.
 | code | LiveCodeBench (175) | 36.0% | 35.4% | ~flat |
 | check | IFEval prompt-level (120) | 80.0% | 86.7% `@check` | **+6.7pp** |
 | check | IFEval instruction-level | 85.3% | 89.5% | **+4.2pp** |
-| math | MATH500 (200) | 26.5% | 33.5–36.5% `@math` | **+7–10pp** |
+| math | MATH500 (200) | 26.5% | 83.5% `@math` | **+57pp** |
 | math | GSM8K (200) | 92.5% | 92.5% | saturated |
 
-The `code` gains are the most robust (significant on HumanEval+/MBPP+ under McNemar).
-`check` is a single paired run (not yet significance-tested). `math` gains are real but not
-yet significant at n=200. GSM8K was already saturated.
+The `code` gains are significant on HumanEval+/MBPP+ under McNemar. The `math` change in
+0.1.2 is the largest and most significant effect measured so far (see below). `check` is a
+single paired run (not yet significance-tested). GSM8K was already saturated.
 
 ## How much to trust these numbers (run-to-run noise)
 
@@ -79,6 +79,40 @@ what *inference-time orchestration* can extract on HumanEval+. The remaining los
 the model not solving the problem, plus benchmark noise and bugs — not a pipeline
 deficiency. Additional headroom comes from a stronger base model or fine-tuning, not from
 more orchestration.
+
+## Where the `math` failures came from — and the fix (0.1.2)
+
+We traced every `@math` request on the first 200 MATH500 problems (the old 0.1.1 prompt
+scored **38.0%** there): the question, each program the model wrote, whether it ran, what it
+printed, and the final answer. Then we classified each of the 124 misses:
+
+- **93 — correct answer lost in presentation.** The program had already printed the right
+  answer, but the final reply did not state it in a form the grader can read: no `\boxed{}`,
+  a stray markdown `**`, or `3/2` where the reference is `\frac{3}{2}`. The old final-answer
+  prompt only said "follow any answer format the question asks for", and the 4B model often
+  did not.
+- **23 — wrong program.** Real reasoning or computation errors.
+- **8 — no program.** The model wrote no code block, so the plugin fell back to plain
+  reasoning, which was then wrong.
+
+**Fix.** The final-answer prompt now asks the model to end with the single final answer on
+its own line as `\boxed{...}`, giving an exact value (`\frac{a}{b}` rather than a decimal).
+This is how competition-math answers are conventionally written and graded; it is not tuned
+to one benchmark.
+
+**Result.** Same 200 problems, same machine and model, paired:
+
+| `@math` | MATH500 (200) |
+|---|---:|
+| 0.1.1 (old final-answer prompt) | 38.0% |
+| 0.1.2 (`\boxed{}` final answer) | **83.5%** |
+
+97 problems flipped to correct, 6 flipped to wrong; McNemar exact p ≈ 3×10⁻²². By
+difficulty level 1–5: 85.7%, 94.4%, 94.6%, 83.0%, 67.9%.
+
+Caveat: the plain baseline (26.5%) was measured earlier with the same prompt and harness. The
+plain model also often skips the requested `\boxed{}`, so part of the plain-vs-`@math` gap
+is answer-format compliance rather than raw reasoning.
 
 ## What we tried that did NOT help (reported for honesty)
 
