@@ -40,7 +40,7 @@ universal claim.
 | code | LiveCodeBench (175) | 36.0% | 35.4% | ~flat |
 | check | IFEval prompt-level (120) | 80.0% | 86.7% `@check` | **+6.7pp** |
 | check | IFEval instruction-level | 85.3% | 89.5% | **+4.2pp** |
-| math | MATH500 (200) | 26.5% | 33.5–36.5% `@math` | **+7–10pp** |
+| math | MATH500 (200) | 26.5% | 83.5% `@math` | **+57pp** |
 | math | GSM8K (200) | 92.5% | 92.5% | saturated |
 
 Honest notes:
@@ -49,9 +49,14 @@ Honest notes:
   paired test). On harder competitive problems (LiveCodeBench) there was no gain — the
   harness mostly fixed truncated outputs rather than raising the pass rate.
 - **check** figures are a single paired run (not yet significance-tested).
-- **math** gains are real but **not yet statistically significant at n=200** (two `@math`
-  runs landed at 33.5% and 36.5% vs. 26.5% plain). GSM8K was already saturated, so boosting
-  does nothing there.
+- **math** (0.1.2): `@math` now ends its answer with the final result in `\boxed{}`. A trace
+  diagnostic of the old `@math` showed that 93 of its 124 MATH500 misses were programs that had
+  computed the **correct** answer, which was then lost in presentation (no `\boxed{}`, a stray
+  `**`, `3/2` instead of `\frac{3}{2}`). On the same 200 questions and machine, `@math` went
+  **38.0% → 83.5%** (97 questions gained, 6 lost; McNemar p ≈ 3×10⁻²²). The plain baseline
+  (26.5%) was measured earlier with the same prompt and harness; the plain model also often
+  skips the requested `\boxed{}`, so part of the gap is answer-format compliance rather than
+  raw reasoning. GSM8K was already saturated, so boosting does nothing there.
 - Self-consistency (`sc5`) and an extended-constraint variant were also tried and did
   **not** net-help this model — they are not enabled by default. We report what we measured.
 

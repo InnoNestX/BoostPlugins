@@ -221,7 +221,8 @@ MATH_ASK = ("Solve the problem below by writing ONE complete Python program that
 MATH_FIX = "Running your program failed:\n{err}\nWrite the corrected complete program in one ```python code block."
 MATH_FINAL = ("Your program printed:\n{out}\n\nUsing this result, now answer the original question. Briefly explain, "
               "and follow any answer format the original question asks for (for multiple choice, pick the option that "
-              "matches the computed result).")
+              "matches the computed result). Then put the single final answer on its own line as \\boxed{{...}} "
+              "(give an exact value, e.g. a fraction \\frac{{a}}{{b}} rather than a decimal).")
 
 
 def plugin_math(complete, body, msgs, fallback):

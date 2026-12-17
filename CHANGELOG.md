@@ -4,10 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.2] — 2026-12-17
+
+### Fixed
+- `math`: the final-answer step now asks the model to end with the single final answer as `\boxed{...}` (exact value, e.g. `\frac{a}{b}`). Before, the program often computed the right answer but the reply did not state it in a readable form (93 of 124 MATH500 misses). MATH500 (200, same machine and model, paired): `@math` **38.0% → 83.5%**, 97 vs 6 discordant, McNemar p ≈ 3×10⁻²². Prompt-only change; no API change.
 
 ### Added
-- `BENCHMARKS.md` — methodology, run-to-run noise (~1–3 pp from eval timeouts), per-failure attribution for `code`, and the levers that did not help (k=8, sc5, `@math_sc`, extended `check`). Docs only; no code or API change.
+- `BENCHMARKS.md` — methodology, run-to-run noise (~1–3 pp from eval timeouts), per-failure attribution for `code` and `math`, and the levers that did not help (k=8, sc5, `@math_sc`, extended `check`).
+- Tests for the `math` final-answer prompt and the `plugin_math` flow (fake model, no network).
 
 ## [0.1.1] — 2026-12-09
 
