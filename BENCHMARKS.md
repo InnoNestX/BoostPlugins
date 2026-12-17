@@ -13,7 +13,7 @@ take them on faith.
 
 - **Model:** a single model — `gemma-4-e4b`-class, 4-bit MLX, served by LM Studio on Apple
   Silicon (16 GB M1). One model task at a time.
-- **Proxy:** boostplugins' own OpenAI-compatible proxy; the client appends `@<strategy>` to
+- **Proxy:** BoostPlugins' own OpenAI-compatible proxy; the client appends `@<strategy>` to
   the model name (`@code`, `@math`, `@check`, …). "Plain" is the same model with no plugin.
 - **Harness:** a paired A/B runner — plain vs. boosted on the **same** items, same
   decoding settings. Code is graded with **EvalPlus**'s hidden test sets (HumanEval+,
@@ -131,7 +131,7 @@ Rough recipe (adapt paths and model name to your setup):
 
 ```bash
 # 1) serve a local model on :1234 (LM Studio / vLLM / llama.cpp server)
-# 2) run the boostplugins proxy against it
+# 2) run the BoostPlugins proxy against it
 boostplugins                      # 127.0.0.1:1235 -> 127.0.0.1:1234
 # 3) point your eval harness at the proxy and compare, on the SAME items:
 #      model "<name>@code"   (boosted)

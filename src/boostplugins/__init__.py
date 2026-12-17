@@ -1,4 +1,4 @@
-"""boostplugins — model-agnostic, inference-time capability plugins for any OpenAI-style LLM.
+"""BoostPlugins — model-agnostic, inference-time capability plugins for any OpenAI-style LLM.
 
 Give a plugin a ``complete(body, messages, **over) -> (text, usage)`` function that calls
 your own model, and it spends more compute at answer time to do what small models are bad at:

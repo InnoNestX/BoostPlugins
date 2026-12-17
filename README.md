@@ -1,10 +1,10 @@
-# boostplugins
+# BoostPlugins
 
 **Model-agnostic, inference-time capability plugins for any OpenAI-compatible LLM.**
 
 English · [简体中文](README.zh-CN.md)
 
-`boostplugins` spends a little more compute *at answer time* to do the things small local
+**BoostPlugins** spends a little more compute *at answer time* to do the things small local
 models are bad at — arithmetic, code that actually runs, and following picky instructions
 — **without changing the model**. It is an inference-time harness, not a fine-tune: no
 training, no weights, no adapters. Pure Python standard library, zero required
@@ -66,8 +66,12 @@ Full methodology, run-to-run noise, per-failure attribution, and every lever tha
 ## Install
 
 ```bash
-pip install boostplugins
+pip install https://github.com/XuXuClassMate/BoostPlugins/releases/download/v0.1.2/boostplugins-0.1.2-py3-none-any.whl
 ```
+
+Not on PyPI yet — install a wheel from [Releases](https://github.com/XuXuClassMate/BoostPlugins/releases), or the latest source with
+`pip install git+https://github.com/XuXuClassMate/BoostPlugins`. The project is called **BoostPlugins**; the Python package, `import`
+name and command stay lowercase `boostplugins`.
 
 Requires Python 3.10+. No dependencies. (The `code`/`math` sandbox is strongest on macOS;
 see [SECURITY.md](SECURITY.md).)

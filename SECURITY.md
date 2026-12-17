@@ -1,6 +1,6 @@
 # Security
 
-`boostplugins` **executes code written by a language model** as part of the `math` and
+BoostPlugins **executes code written by a language model** as part of the `math` and
 `code` capabilities. Read this before pointing it at anything you do not control.
 
 ## What runs, and how it is fenced

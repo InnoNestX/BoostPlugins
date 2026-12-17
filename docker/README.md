@@ -1,8 +1,8 @@
-# boostplugins in Docker
+# BoostPlugins in Docker
 
 Two images are planned:
 
-1. **Proxy only (this `Dockerfile`)** — the boostplugins OpenAI-compatible proxy; you bring
+1. **Proxy only (this `Dockerfile`)** — the BoostPlugins OpenAI-compatible proxy; you bring
    your own upstream model server (LM Studio, vLLM, Ollama, …). Small, pure-Python.
 2. **Full bundle** (`Dockerfile.full`, when ready) — a Linux model server + a GGUF build of a
    model + the proxy, so one container answers with the capability boost out of the box.
@@ -26,13 +26,13 @@ Or build it yourself:
 
 ```bash
 # build
-docker build -t boostplugins:0.1.1 -f docker/Dockerfile .
+docker build -t boostplugins:0.1.2 -f docker/Dockerfile .
 
 # run — point it at your model server on the host
 docker run --rm -p 1235:1235 \
   -e LMS_URL=http://host.docker.internal:1234 \
   --add-host=host.docker.internal:host-gateway \
-  boostplugins:0.1.1
+  boostplugins:0.1.2
 
 # use — any OpenAI client, model name "<model>@<strategy>"
 #   strategies: auto / math / code / check / cot / sc5 / verify / think
