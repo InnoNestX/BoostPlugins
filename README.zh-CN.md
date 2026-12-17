@@ -1,10 +1,10 @@
-# boostplugins
+# BoostPlugins
 
 **模型无关、推理期的能力插件,适配任何 OpenAI 兼容的 LLM。**
 
 [English](README.md) · 简体中文
 
-`boostplugins` 在**回答时**多花一点算力,去做小本地模型不擅长的事——算术、能真正跑起来的代码、以及老老实实遵守格式要求——**完全不改模型**。它是推理期的「外挂」,不是微调:不训练、不动权重、不加适配器。纯 Python 标准库,零必需依赖。
+**BoostPlugins** 在**回答时**多花一点算力,去做小本地模型不擅长的事——算术、能真正跑起来的代码、以及老老实实遵守格式要求——**完全不改模型**。它是推理期的「外挂」,不是微调:不训练、不动权重、不加适配器。纯 Python 标准库,零必需依赖。
 
 它最初是 [NestGate](https://github.com/InnoNestX/NestGate) 里的 "Boost" 代理,现在抽成一个独立小库发布,方便任何人把它架在自己的模型前面。
 
@@ -44,8 +44,10 @@
 ## 安装
 
 ```bash
-pip install boostplugins
+pip install https://github.com/XuXuClassMate/BoostPlugins/releases/download/v0.1.2/boostplugins-0.1.2-py3-none-any.whl
 ```
+
+还没发布到 PyPI——请从 [Releases](https://github.com/XuXuClassMate/BoostPlugins/releases) 安装 wheel,或用 `pip install git+https://github.com/XuXuClassMate/BoostPlugins` 安装最新源码。项目名叫 **BoostPlugins**;Python 包名、`import` 名和命令仍是小写的 `boostplugins`。
 
 需要 Python 3.10+,无依赖。(`code`/`math` 沙箱在 macOS 上最强,见 [SECURITY.md](SECURITY.md)。)
 

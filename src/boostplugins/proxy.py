@@ -1,9 +1,9 @@
-"""boostplugins proxy: an OpenAI-compatible proxy that spends more compute at answer time,
+"""BoostPlugins proxy: an OpenAI-compatible proxy that spends more compute at answer time,
 without changing the model.
 
 Sits between any OpenAI client and a local OpenAI-compatible server (LM Studio, vLLM, ...):
 
-    client -> boostplugins proxy 127.0.0.1:BOOST_PORT -> upstream 127.0.0.1:LMS_PORT
+    client -> BoostPlugins proxy 127.0.0.1:BOOST_PORT -> upstream 127.0.0.1:LMS_PORT
 
 For every model the upstream serves, the proxy also lists virtual models named
 "<model>@<strategy>". Choosing one applies that strategy; the plain model name is passed
@@ -297,7 +297,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.flush()
 
 
-USAGE = f"""boostplugins proxy — OpenAI-compatible, spends more compute at answer time.
+USAGE = f"""BoostPlugins proxy — OpenAI-compatible, spends more compute at answer time.
 
 Usage:
   boostplugins                 start the proxy (reads the environment below)

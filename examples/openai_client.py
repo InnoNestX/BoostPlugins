@@ -1,4 +1,4 @@
-"""Use boostplugins through the proxy, with the official OpenAI SDK.
+"""Use BoostPlugins through the proxy, with the official OpenAI SDK.
 
 1) Start a local OpenAI-compatible server (e.g. LM Studio) on :1234.
 2) Start the proxy:   python -m boostplugins.proxy    (listens on :1235 by default)

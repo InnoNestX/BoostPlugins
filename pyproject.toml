@@ -39,9 +39,9 @@ dev = ["pytest>=7"]
 boostplugins = "boostplugins.proxy:main"
 
 [project.urls]
-Homepage = "https://github.com/XuXuClassMate/boostplugins"
-Repository = "https://github.com/XuXuClassMate/boostplugins"
-Issues = "https://github.com/XuXuClassMate/boostplugins/issues"
+Homepage = "https://github.com/XuXuClassMate/BoostPlugins"
+Repository = "https://github.com/XuXuClassMate/BoostPlugins"
+Issues = "https://github.com/XuXuClassMate/BoostPlugins/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/boostplugins"]

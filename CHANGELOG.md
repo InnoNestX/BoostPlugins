@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Project display name is now **BoostPlugins**. The GitHub repositories are renamed to `XuXuClassMate/BoostPlugins` and `InnoNestX/BoostPlugins` (old lowercase URLs keep working), and the Hugging Face Space is now `XuXuClassMate/BoostPlugins`. The Python package, `import` name, command and Docker image stay lowercase `boostplugins`.
+- The Docker image now installs v0.1.2.
+
+### Fixed
+- Install instructions: the package is not on PyPI, so `pip install boostplugins` did not work. Install the wheel from a GitHub Release, or from source with `pip install git+https://github.com/XuXuClassMate/BoostPlugins`.
+
 ## [0.1.2] — 2026-12-17
 
 ### Fixed
