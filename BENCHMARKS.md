@@ -125,6 +125,42 @@ is answer-format compliance rather than raw reasoning.
 
 We report what we measured, including the nulls.
 
+## Cross-model check: `@math`/`@auto` can *hurt* a different base (small Qwen, GSM8K)
+
+The scorecard above is one `gemma-4-e4b`-class model. Because the headline `math` gain is so
+large, we checked whether it transfers to other small local models. It does **not** — on
+`Qwen2.5-Instruct` (4-bit MLX) the math pipeline is **net-negative** on GSM8K. Paired A/B,
+GSM8K test split, N=200, greedy decoding, graded with a strong-model "restate the final
+number" extractor applied **symmetrically** to both arms (so answer-format compliance cannot
+favour either side):
+
+| Base | Arm | Plain | Boosted | Δ | McNemar p |
+|---|---|---:|---:|---:|---:|
+| Qwen2.5-0.5B-Instruct | `@math` | 34.0% | 32.0% | −2 pp | 0.69 |
+| Qwen2.5-1.5B-Instruct | `@math` | 68.0% | 53.5% | **−14.5 pp** | 4×10⁻⁴ |
+| Qwen2.5-1.5B-Instruct | `@auto` | 68.0% | 55.0% | **−13 pp** | 1×10⁻³ |
+
+We traced the discordant items. `@math`'s genuine gains — code executing exact arithmetic the
+plain chain-of-thought slips on — are outweighed by three regression sources:
+
+- **Mis-translation.** The smaller model writes a Python program that does not faithfully
+  encode the word problem, so it computes a confidently-wrong number. Worse on 0.5B, which is
+  too weak to translate reliably.
+- **Final-answer interpretation.** The post-run step occasionally states a different number
+  than the program printed (e.g. the prose says the total is `$460`, then concludes `$510`).
+- **Over-routing.** `@auto` behaves almost identically to forced `@math` here: it sends most
+  GSM8K items to the math pipeline and so inherits the same regressions, instead of deferring
+  to the plain answer the model would have gotten right. On a base that is already decent at
+  the task (1.5B plain = 68% on GSM8K), forcing code through the pipeline costs more than it
+  recovers.
+
+**Takeaway (reinforces the scope caveat).** The large `math` gain is specific to a base in a
+narrow sweet spot — reliable problem→code translation **and** weak raw arithmetic. A model too
+weak to translate (0.5B) or already good at the task (1.5B on GSM8K) does not benefit and can
+regress. Treat `@math`/`@auto` as model-dependent and measure on your own base before enabling
+them by default; in particular, `@auto`'s current routing does not protect answers the plain
+model already gets right.
+
 ## Reproduce
 
 Rough recipe (adapt paths and model name to your setup):
